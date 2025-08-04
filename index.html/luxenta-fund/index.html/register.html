@@ -1,0 +1,143 @@
+ <!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration - Luxenta AI Fund</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 0.6s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0f1e] text-white font-sans tracking-wide px-4 pt-10">
+
+  <header class="text-center mb-10 animate-fadeInUp">
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-cyan-300">🌐 Luxenta AI Fund</h1>
+    <p class="text-cyan-400 mt-2 text-lg">রোবট-ভিত্তিক আয়ের আধুনিক বিশ্বস্ত প্ল্যাটফর্ম</p>
+  </header>
+
+  <main class="flex justify-center items-center animate-fadeInUp">
+    <div class="w-full max-w-md p-8 rounded-xl border border-cyan-400 bg-white/5 backdrop-blur-sm shadow-xl">
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-center text-cyan-300 mb-8">📝 একাউন্ট তৈরি করুন</h2>
+
+      <form id="regForm" class="space-y-6" onsubmit="return validateForm()">
+
+        <div>
+          <label class="block mb-1 text-cyan-200">পূর্ণ নাম</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Your Full Name"
+            required
+            class="w-full px-4 py-3 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
+            onkeypress="return onlyEnglishLetters(event)"
+            oninput="removeInvalidChars(this, /^[A-Za-z\s]*$/)"
+          />
+        </div>
+
+        <div>
+          <label class="block mb-1 text-cyan-200">ইমেইল ঠিকানা</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="example@email.com"
+            required
+            class="w-full px-4 py-3 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
+            oninput="removeInvalidChars(this, /^[A-Za-z0-9@._+-]*$/)"
+          />
+        </div>
+
+        <div>
+          <label class="block mb-1 text-cyan-200">মোবাইল নাম্বার</label>
+          <input
+            type="tel"
+            id="phone"
+            placeholder="01XXXXXXXXX"
+            maxlength="11"
+            required
+            class="w-full px-4 py-3 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
+            onkeypress="return onlyNumbers(event)"
+          />
+        </div>
+
+        <div>
+          <label class="block mb-1 text-cyan-200">password/পাসওয়ার্ড</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="********"
+            required
+            pattern="[A-Za-z0-9@#$%^&+=]{6,}"
+            title="Only English letters, numbers and symbols allowed (min 6 characters)"
+            class="w-full px-4 py-3 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
+            oninput="removeInvalidChars(this, /^[A-Za-z0-9@#$%^&+=]*$/)"
+          />
+        </div>
+
+        <div>
+          <button
+            type="submit"
+            class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 rounded-lg transition transform hover:scale-105"
+          >
+            ✅ রেজিস্টার করুন
+          </button>
+        </div>
+
+      </form>
+
+      <p class="text-sm text-center mt-6 text-gray-300">
+        আগে থেকেই একাউন্ট আছে? <a href="login.html" class="text-cyan-300 hover:underline">লগইন করুন</a>
+      </p>
+    </div>
+  </main>
+
+  <div class="mt-10 text-center text-sm text-cyan-400 animate-fadeInUp">
+    <a href="dashboard.html" class="hover:text-cyan-200 transition">← Back to Dashboard</a>
+  </div>
+
+<script>
+  function onlyEnglishLetters(evt) {
+    const charCode = evt.which ? evt.which : evt.keyCode;
+    if ((charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122) || charCode === 32) {
+      return true;
+    }
+    evt.preventDefault();
+    return false;
+  }
+
+  function onlyNumbers(evt) {
+    const charCode = evt.which ? evt.which : evt.keyCode;
+    if (charCode >= 48 && charCode <= 57) return true;
+    evt.preventDefault();
+    return false;
+  }
+
+  function removeInvalidChars(input, regex) {
+    const value = input.value;
+    const newValue = value.split('').filter(ch => regex.test(ch)).join('');
+    if (value !== newValue) {
+      input.value = newValue;
+    }
+  }
+
+  function validateForm() {
+    return true;
+  }
+</script>
+
+</body>
+</html>
+

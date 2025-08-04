@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deposit - Luxenta AI Fund</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #041f2e, #0a0f1e);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .glass {
+      background: rgba(0, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.15);
+    }
+    .neon {
+      color: #00ffff;
+      text-shadow: 0 0 5px #00ffff88, 0 0 10px #00ffff55;
+    }
+    input::placeholder {
+      color: #99f6e4;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body class="text-white flex items-center justify-center min-h-screen px-4">
+
+  <div class="w-full max-w-md glass p-8">
+    <h1 class="text-2xl font-bold neon text-center mb-4">Deposit Funds</h1>
+    <p class="text-sm text-gray-300 text-center mb-6">Make a secure deposit to start earning with Luxenta AI Fund</p>
+
+    <form action="payment-instruction.html" method="GET" class="space-y-4">
+      <div>
+        <label for="amount" class="block mb-1 text-gray-200">Amount (BDT)</label>
+        <input type="number" id="amount" name="amount" placeholder="Enter amount" class="w-full px-4 py-3 rounded-lg bg-[#0f1d2b] border border-cyan-500 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400" required>
+      </div>
+
+      <div>
+        <label for="method" class="block mb-1 text-gray-200">Payment Method</label>
+        <select id="method" name="method" class="w-full px-4 py-3 rounded-lg bg-[#0f1d2b] border border-cyan-500 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400" required>
+          <option value="">Select a method</option>
+          <option value="bkash">Bkash</option>
+          <option value="nagad">Nagad</option>
+          <option value="rocket">Rocket</option>
+          <option value="binance">Binance</option>
+        </select>
+      </div>
+
+      <button type="submit" class="w-full py-3 mt-4 bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-xl shadow-lg transition duration-200">
+        Confirm Deposit
+      </button>
+    </form>
+
+    <div class="mt-6 text-center text-sm text-gray-400">
+      <a href="index.html" class="hover:underline neon">← Back to Home</a>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Instruction - Luxenta AI Fund</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #041f2e, #0a0f1e);
+      font-family: 'Segoe UI', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white px-4 py-8">
+
+  <div class="max-w-2xl mx-auto bg-[#0f1c2e] p-6 rounded-xl shadow-xl border border-cyan-600">
+    <h1 class="text-2xl font-bold text-cyan-400 mb-4 text-center">💳 Payment Instructions</h1>
+
+    <!-- 🔁 Dynamic Payment Info Section -->
+    <div id="instructionBox" class="mb-6">
+      <p class="text-lg mb-2 text-white">Send your deposit to the following number:</p>
+      <div id="paymentInfo" class="bg-gray-800 p-4 rounded-lg">
+        <p id="methodName" class="text-cyan-300 font-semibold text-lg">Bkash</p>
+        <p id="accountName" class="text-gray-300">Name: Luxenta Agent</p>
+        <p id="number" class="text-white text-xl mt-1">📞 01XXXXXXXXX</p>
+      </div>
+    </div>
+
+    <!-- ✅ Transaction Confirmation Section -->
+    <div class="mt-10 bg-[#0f1c2e] p-6 rounded-xl shadow-xl border border-cyan-600 text-white">
+      <h2 class="text-xl font-bold mb-4 text-cyan-400 text-center">Confirm Your Deposit</h2>
+
+      <form action="thankyou.html" method="POST" class="space-y-4">
+        <div>
+          <label for="txn_id" class="block text-sm mb-1 text-gray-300">Transaction ID</label>
+          <input
+            type="text"
+            id="txn_id"
+            name="txn_id"
+            required
+            placeholder="Enter your Txn ID"
+            class="w-full px-4 py-2 rounded-lg text-black focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="sender_number" class="block text-sm mb-1 text-gray-300">Sender Mobile Number</label>
+          <input
+            type="text"
+            id="sender_number"
+            name="sender_number"
+            placeholder="Optional"
+            class="w-full px-4 py-2 rounded-lg text-black focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-2 rounded-lg transition"
+        >
+          ✅ Confirm Deposit
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 👉 Dynamic Payment Method Info Update
+    const urlParams = new URLSearchParams(window.location.search);
+    const method = urlParams.get('method');
+
+    const paymentData = {
+      Bkash: { name: "Luxenta Agent", number: "017XX-XXXXXX" },
+      Nagad: { name: "Luxenta Nagad", number: "018XX-XXXXXX" },
+      Rocket: { name: "Luxenta Rocket", number: "019XX-XXXXXX" },
+    };
+
+    if (method && paymentData[method]) {
+      document.getElementById("methodName").textContent = method;
+      document.getElementById("accountName").textContent = `Name: ${paymentData[method].name}`;
+      document.getElementById("number").textContent = `📞 ${paymentData[method].number}`;
+    }
+
+    // 🚫 Allow only English letters & numbers
+    function allowOnlyEnglishAndNumbers(input) {
+      input.value = input.value.replace(/[^a-zA-Z0-9+]/g, '');
+    }
+
+    document.getElementById('txn_id').addEventListener('input', function () {
+      allowOnlyEnglishAndNumbers(this);
+    });
+
+    document.getElementById('sender_number').addEventListener('input', function () {
+      allowOnlyEnglishAndNumbers(this);
+    });
+  </script>
+</body>
+</html>
+
+

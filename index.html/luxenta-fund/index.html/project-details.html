@@ -1,0 +1,69 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Project Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #041f2e, #0a0f1e);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .glass {
+      background: rgba(15, 28, 46, 0.3);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.08);
+    }
+
+    .glass:hover {
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    /* Custom Animation */
+    @keyframes fadein {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fadein {
+      animation: fadein 0.8s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-white px-4 pt-10">
+
+  <div class="max-w-3xl mx-auto glass rounded-2xl p-8 border border-cyan-400 animate-fadein">
+    <h2 class="text-3xl font-bold text-cyan-300 text-center mb-6"> Project Details</h2>
+
+    <div class="space-y-4 text-lg">
+      <p><span class="text-cyan-200 font-semibold">Project Name:</span> LuxAI Grower Bot</p>
+      <p><span class="text-cyan-200 font-semibold">Invoice ID:</span> INV-100235</p>
+      <p><span class="text-cyan-200 font-semibold">Total Investment:</span> $100</p>
+      <p><span class="text-cyan-200 font-semibold">Start Date:</span> 2025-07-18</p>
+      <p><span class="text-cyan-200 font-semibold">End Date:</span> 2025-09-18</p>
+      <p><span class="text-cyan-200 font-semibold">Daily Profit:</span> $3</p>
+      <p><span class="text-cyan-200 font-semibold">Duration:</span> 60 Days</p>
+      <p><span class="text-cyan-200 font-semibold">Status:</span> <span class="text-green-400 font-bold">Active</span></p>
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="my-projects.html" class="inline-block bg-cyan-500 hover:bg-cyan-600 text-white font-semibold px-6 py-2 rounded-xl transition-all">
+        ← Back to My Projects
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Luxenta AI Project List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a0f1e, #102d3f);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .project-card {
+      background-color: rgba(0, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: transform 0.3s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: cyan;
+    }
+    .cyan-text {
+      color: #00ffff;
+    }
+    .short-desc {
+      font-size: 0.9rem;
+      color: #cccccc;
+      margin-bottom: 0.8rem;
+    }
+    .btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+    .btn-buy, .btn-detail {
+      background-color: rgba(0, 255, 255, 0.1);
+      border: 1px solid cyan;
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: white;
+      font-size: 0.9rem;
+    }
+    .btn-buy:hover {
+      background-color: cyan;
+      color: black;
+    }
+    .btn-detail:hover {
+      background-color: #00bcd4;
+      color: black;
+    }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal.show {
+      display: flex;
+    }
+    .modal-content {
+      background-color: #111827;
+      padding: 2rem;
+      border-radius: 1rem;
+      max-width: 700px;
+      max-height: 80vh;
+      overflow-y: auto;
+      color: white;
+    }
+    .modal h2 {
+      color: cyan;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .modal button {
+      background-color: red;
+      padding: 0.3rem 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body class="text-white">
+
+  <div class="text-center text-3xl font-bold text-cyan-400 mt-6 mb-4">Luxenta AI প্রকল্পসমূহ</div>
+
+  <div id="project-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6 pb-20 max-w-6xl mx-auto"></div>
+
+  <!-- Modal -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content">
+      <h2 id="detailTitle"></h2>
+      <div id="detailBody" class="text-sm leading-relaxed"></div>
+      <button onclick="closeDetail()">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const projects = Array.from({ length: 20 }, (_, i) => ({
+        name: `Luxenta Project #${i + 1}`,
+        shortDesc: "এই প্রকল্পটি AI প্রযুক্তি ব্যবহার করে দৈনিক আয়ের সুযোগ করে দেয়।",
+        dailyIncome: (5 + i).toFixed(2),
+        price: (50 + i * 5).toFixed(2),
+        duration: 60 + i,
+        longDesc: `
+          Luxenta Project #${i + 1} হলো একটি উন্নতমানের AI ভিত্তিক রোবটিক বিনিয়োগ প্রোগ্রাম যা ব্যবহারকারীদের নির্ভরযোগ্য উপার্জনের সুযোগ করে দেয়। 
+          এই প্রজেক্টে আপনি প্রতিদিন প্যাসিভ ইনকাম পাবেন এবং ৬০+ দিনের মধ্যে বিনিয়োগের সম্পূর্ণ রিটার্ন পেয়ে যাবেন। 
+          এতে অত্যাধুনিক Machine Learning Algorithm ব্যবহার করা হয় যা বাজার বিশ্লেষণ করে লাভজনক সিদ্ধান্ত নেয়।
+          এই প্রকল্পে অংশগ্রহণের মাধ্যমে আপনি নিজে কোনো ট্রেড ছাড়াই আয় করতে পারবেন।
+          আমাদের টিম নিয়মিতভাবে এর পারফরম্যান্স মনিটর করে যাতে বিনিয়োগকারীরা সর্বোচ্চ লাভ পায়।
+        `
+      }));
+
+      const projectGrid = document.getElementById('project-grid');
+      const detailModal = document.getElementById('detailModal');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailBody = document.getElementById('detailBody');
+
+      function createCard(proj, index) {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+
+        card.innerHTML = `
+          <h2 class="text-xl font-semibold cyan-text">${proj.name}</h2>
+          <p class="short-desc">${proj.shortDesc}</p>
+          <div>
+            <p class="text-gray-300">দৈনিক আয়: $${proj.dailyIncome}</p>
+            <p class="text-gray-300">মূল্য: $${proj.price}</p>
+            <p class="text-gray-300">মেয়াদ: ${proj.duration} দিন</p>
+          </div>
+          <div class="btns">
+            <button class="btn-buy" onclick="buyProject('${proj.name}')">ক্রয় করুন</button>
+            <button class="btn-detail" onclick="showDetail(${index})">বিস্তারিত</button>
+          </div>
+        `;
+        return card;
+      }
+
+      window.showDetail = function(index) {
+        const proj = projects[index];
+        detailTitle.textContent = proj.name;
+        detailBody.innerHTML = proj.longDesc;
+        detailModal.classList.add('show');
+      }
+
+      window.closeDetail = function() {
+        detailModal.classList.remove('show');
+      }
+
+      window.buyProject = function(name) {
+        alert(`${name} প্রজেক্ট ক্রয় করার জন্য ধন্যবাদ!`);
+      }
+
+      projects.forEach((proj, i) => {
+        projectGrid.appendChild(createCard(proj, i));
+      });
+    });
+  </script>
+</body>
+</html>

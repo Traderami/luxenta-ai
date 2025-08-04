@@ -1,0 +1,82 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #041f2e, #0a0f1e);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .glass {
+      background: rgba(15, 28, 46, 0.3);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.08);
+    }
+
+    .project-card:hover {
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+      transform: translateY(-4px);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="text-white px-4 pt-6">
+
+  <div class="max-w-6xl mx-auto p-6 glass rounded-2xl border border-cyan-400">
+    <h2 class="text-2xl font-bold text-center text-cyan-300 mb-6">🤖 My Purchased Projects</h2>
+
+    <!-- Cards Container -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Project Card -->
+      <div class="project-card glass p-4 rounded-xl border border-cyan-700">
+        <h3 class="text-xl font-semibold text-cyan-300 mb-2">LuxAI Grower Bot</h3>
+        <p><span class="text-cyan-200">Invested:</span> $100</p>
+        <p><span class="text-cyan-200">Start Date:</span> 2025-07-18</p>
+        <p><span class="text-cyan-200">Daily Profit:</span> $3</p>
+        <p><span class="text-cyan-200">Duration:</span> 60 Days</p>
+        <p><span class="text-cyan-200">Status:</span> <span class="text-green-400">Active</span></p>
+        <a href="project-details.html" class="block mt-4 text-center bg-cyan-500 hover:bg-cyan-600 text-white py-2 rounded-xl font-semibold transition-all">Details</a>
+      </div>
+
+      <!-- Project Card -->
+      <div class="project-card glass p-4 rounded-xl border border-cyan-700">
+        <h3 class="text-xl font-semibold text-cyan-300 mb-2">Quantum Harvest Pro</h3>
+        <p><span class="text-cyan-200">Invested:</span> $300</p>
+        <p><span class="text-cyan-200">Start Date:</span> 2025-07-10</p>
+        <p><span class="text-cyan-200">Daily Profit:</span> $9</p>
+        <p><span class="text-cyan-200">Duration:</span> 45 Days</p>
+        <p><span class="text-cyan-200">Status:</span> <span class="text-green-400">Active</span></p>
+        <a href="project-details.html" class="block mt-4 text-center bg-cyan-500 hover:bg-cyan-600 text-white py-2 rounded-xl font-semibold transition-all">Details</a>
+      </div>
+
+      <!-- Example Inactive Project -->
+      <div class="project-card glass p-4 rounded-xl border border-cyan-700">
+        <h3 class="text-xl font-semibold text-cyan-300 mb-2">AutoPilot Miner v2</h3>
+        <p><span class="text-cyan-200">Invested:</span> $150</p>
+        <p><span class="text-cyan-200">Start Date:</span> 2025-06-01</p>
+        <p><span class="text-cyan-200">Daily Profit:</span> $4.5</p>
+        <p><span class="text-cyan-200">Duration:</span> 30 Days</p>
+        <p><span class="text-cyan-200">Status:</span> <span class="text-yellow-300">Completed</span></p>
+        <a href="project-details.html" class="block mt-4 text-center bg-cyan-500 hover:bg-cyan-600 text-white py-2 rounded-xl font-semibold transition-all">Details</a>
+      </div>
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="text-center mt-6">
+      <a href="dashboard.html" class="inline-block bg-cyan-500 text-white px-6 py-2 rounded-xl font-semibold hover:shadow-cyan-400 hover:shadow-lg transition-all">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

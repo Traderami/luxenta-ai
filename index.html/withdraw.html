@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Withdraw Request</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0a0f1e] text-white font-sans h-screen flex items-center justify-center">
+
+  <div class="w-full max-w-md bg-[#0f1c2e] p-6 rounded-xl shadow-lg border border-cyan-600">
+    <h2 class="text-2xl font-bold text-center text-cyan-400 mb-4">Withdraw Request</h2>
+
+    <form action="withdraw-success.html" method="POST" class="space-y-4">
+      <!-- Amount -->
+      <div>
+        <label for="amount" class="block text-sm text-gray-300 mb-1">Amount (৳)</label>
+        <input
+          type="number"
+          id="amount"
+          name="amount"
+          required
+          min="100"
+          placeholder="Enter amount (minimum 100)"
+          class="w-full px-4 py-2 rounded-lg text-black focus:outline-none"
+        />
+      </div>
+
+      <!-- Payment Method -->
+      <div>
+        <label for="method" class="block text-sm text-gray-300 mb-1">Select Payment Method</label>
+        <select
+          id="method"
+          name="method"
+          required
+          class="w-full px-4 py-2 rounded-lg text-black focus:outline-none"
+        >
+          <option value="" disabled selected>Select Method</option>
+          <option value="bkash">Bkash</option>
+          <option value="nagad">Nagad</option>
+          <option value="rocket">Rocket</option>
+          <option value="binance">Binance</option>
+        </select>
+      </div>
+
+      <!-- Receiver Number / Wallet -->
+      <div>
+        <label for="receiver_number" class="block text-sm text-gray-300 mb-1">Receiver Number / Wallet</label>
+        <input
+          type="text"
+          id="receiver_number"
+          name="receiver_number"
+          required
+          placeholder="e.g. 01XXXXXXXXX or Binance Wallet"
+          class="w-full px-4 py-2 rounded-lg text-black focus:outline-none"
+          oninput="filterEnglishOnly(this)"
+        />
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="w-full bg-cyan-500 hover:bg-cyan-600 font-semibold py-2 rounded-lg transition"
+      >
+        🔓 Request Withdraw
+      </button>
+    </form>
+  </div>
+
+  <script>
+    function filterEnglishOnly(input) {
+      input.value = input.value.replace(/[^a-zA-Z0-9@+.,\-_: ]/g, '');
+    }
+
+    document.getElementById('receiver_number').addEventListener('input', function () {
+      filterEnglishOnly(this);
+    });
+  </script>
+
+</body>
+</html>

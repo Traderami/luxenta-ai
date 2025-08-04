@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Referral Tree - Luxenta AI Fund</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a0f1e, #041f2e);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .glass {
+      background: rgba(15, 28, 46, 0.5);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+    }
+    .collapsible {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .collapsible:hover {
+      color: #67e8f9;
+    }
+    .nested {
+      display: none;
+      padding-left: 1rem;
+    }
+    .active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="text-white p-6">
+  <div class="max-w-4xl mx-auto glass p-6 rounded-xl">
+    <h1 class="text-3xl font-bold text-cyan-300 mb-6 text-center">Referral Tree</h1>
+
+    <div class="mb-4 text-center">
+      <button id="copyBtn" class="bg-cyan-600 hover:bg-cyan-700 px-4 py-2 rounded text-white">Copy Referral Link</button>
+      <p id="copyMsg" class="text-green-400 mt-2 hidden">Link copied!</p>
+    </div>
+
+    <div class="mb-4 text-center">
+      <p class="text-cyan-200">Your referral link:</p>
+      <input type="text" id="referralLink" class="w-full mt-2 p-2 rounded text-black" value="https://luxenta.ai/referral?code=USER123" readonly>
+    </div>
+
+    <div class="mt-6">
+      <ul class="list-disc">
+        <li><strong>Level 1:</strong> Bonus 10% of referred user deposit</li>
+        <li><strong>Level 2:</strong> Bonus 5%</li>
+        <li><strong>Level 3:</strong> Bonus 3%</li>
+        <li><strong>Level 4-6:</strong> Bonus 2%</li>
+        <li><strong>Level 7-10:</strong> Bonus 1%</li>
+        <li><strong>Level 11-18:</strong> Bonus 0.5%</li>
+      </ul>
+    </div>
+
+    <div class="mt-6">
+      <h2 class="text-xl font-semibold text-cyan-200 mb-2">Referral Tree View</h2>
+      <ul class="list-none">
+        <li>
+          <span class="collapsible">▶ user123 (Level 1)</span>
+          <ul class="nested">
+            <li>
+              <span class="collapsible">▶ user456 (Level 2)</span>
+              <ul class="nested">
+                <li>
+                  <span class="collapsible">▶ user789 (Level 3)</span>
+                  <ul class="nested">
+                    <li>user101 (Level 4)</li>
+                    <!-- more nested users can go here -->
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>user455 (Level 2)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="text-center mt-6">
+      <a href="dashboard.html" class="text-cyan-400 hover:text-cyan-200">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    // Copy referral link
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const link = document.getElementById("referralLink");
+      navigator.clipboard.writeText(link.value);
+      document.getElementById("copyMsg").classList.remove("hidden");
+      setTimeout(() => document.getElementById("copyMsg").classList.add("hidden"), 2000);
+    });
+
+    // Collapsible Tree Logic
+    const togglers = document.querySelectorAll(".collapsible");
+    togglers.forEach(el => {
+      el.addEventListener("click", () => {
+        const childList = el.nextElementSibling;
+        if (childList && childList.classList.contains("nested")) {
+          childList.classList.toggle("active");
+          el.textContent = childList.classList.contains("active") ? "▼ " + el.textContent.slice(2) : "▶ " + el.textContent.slice(2);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

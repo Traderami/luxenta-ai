@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Transaction History</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #041f2e, #0a0f1e);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .glass {
+      background: rgba(15, 28, 46, 0.3);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.08);
+    }
+
+    .tab-active {
+      background-color: rgba(0, 255, 255, 0.1);
+      border-bottom: 2px solid cyan;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: rgba(0, 255, 255, 0.07);
+      transition: 0.3s;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 255, 255, 0.3);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="text-white px-4 pt-6">
+
+  <div class="glass max-w-6xl mx-auto w-full p-6 rounded-2xl border border-cyan-500">
+    <h2 class="text-2xl font-bold mb-6 text-cyan-400 text-center"> Transaction History</h2>
+
+    <!-- Tabs -->
+    <div class="flex justify-center gap-4 mb-4">
+      <button onclick="showTab('deposit')" id="deposit-tab" class="px-4 py-2 rounded-lg tab-active text-cyan-300">Deposit History</button>
+      <button onclick="showTab('withdraw')" id="withdraw-tab" class="px-4 py-2 rounded-lg text-cyan-300">Withdraw History</button>
+    </div>
+
+    <!-- Deposit Table -->
+    <div id="deposit" class="tab-content">
+      <div class="overflow-y-auto max-h-[350px] rounded-lg border border-cyan-700 scrollbar-thin">
+        <table class="min-w-full table-auto text-sm text-left text-gray-300 table-hover">
+          <thead class="text-cyan-300 uppercase sticky top-0 bg-[#0f1d2b] z-10">
+            <tr>
+              <th class="px-4 py-3">Date</th>
+              <th class="px-4 py-3">Amount</th>
+              <th class="px-4 py-3">Method</th>
+              <th class="px-4 py-3">Transaction ID</th>
+              <th class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="px-4 py-2">2025-07-20</td>
+              <td class="px-4 py-2">$100</td>
+              <td class="px-4 py-2">Bkash</td>
+              <td class="px-4 py-2">TXN202507201234</td>
+              <td class="px-4 py-2 text-green-400 font-semibold">Approved</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2">2025-07-18</td>
+              <td class="px-4 py-2">$200</td>
+              <td class="px-4 py-2">Binance</td>
+              <td class="px-4 py-2">BNX120875123</td>
+              <td class="px-4 py-2 text-yellow-400 font-semibold">Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Withdraw Table -->
+    <div id="withdraw" class="tab-content hidden">
+      <div class="overflow-y-auto max-h-[350px] rounded-lg border border-cyan-700 scrollbar-thin">
+        <table class="min-w-full table-auto text-sm text-left text-gray-300 table-hover">
+          <thead class="text-cyan-300 uppercase sticky top-0 bg-[#0f1d2b] z-10">
+            <tr>
+              <th class="px-4 py-3">Date</th>
+              <th class="px-4 py-3">Amount</th>
+              <th class="px-4 py-3">Method</th>
+              <th class="px-4 py-3">Wallet Address</th>
+              <th class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="px-4 py-2">2025-07-19</td>
+              <td class="px-4 py-2">$50</td>
+              <td class="px-4 py-2">Nagad</td>
+              <td class="px-4 py-2">017xxxxxxxx</td>
+              <td class="px-4 py-2 text-green-400 font-semibold">Completed</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2">2025-07-17</td>
+              <td class="px-4 py-2">$30</td>
+              <td class="px-4 py-2">Binance</td>
+              <td class="px-4 py-2">bnb1abcdxyz</td>
+              <td class="px-4 py-2 text-red-400 font-semibold">Failed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="text-center mt-6">
+      <a href="dashboard.html" class="inline-block bg-cyan-500 text-white px-6 py-2 rounded-xl font-semibold hover:shadow-cyan-400 hover:shadow-lg transition-all">
+        ← Back to Dashboard
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(div => div.classList.add('hidden'));
+      document.querySelectorAll('button').forEach(btn => btn.classList.remove('tab-active'));
+      document.getElementById(tab).classList.remove('hidden');
+      document.getElementById(tab + '-tab').classList.add('tab-active');
+    }
+  </script>
+
+</body>
+</html>
+
+

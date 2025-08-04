@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leaderboard - Luxenta AI Fund</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a0f1e, #041f2e);
+      font-family: 'Segoe UI', sans-serif;
+      animation: bgPulse 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgPulse {
+      0% {
+        background: linear-gradient(135deg, #0a0f1e, #041f2e);
+      }
+      100% {
+        background: linear-gradient(135deg, #041f2e, #0a0f1e);
+      }
+    }
+
+    .glass {
+      background: rgba(15, 28, 46, 0.4);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+      animation: fadeInScale 0.8s ease forwards;
+      opacity: 0;
+      transform: scale(0.98);
+    }
+
+    @keyframes fadeInScale {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .table-header {
+      background: rgba(0, 255, 255, 0.1);
+    }
+
+    tbody tr {
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      will-change: transform;
+      cursor: default;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(0, 255, 255, 0.2);
+      transform: translateX(10px);
+    }
+
+    a {
+      transition: color 0.3s ease;
+    }
+
+    /* মোটা সাইডার বর্ডার রিমুভ */
+    tbody tr:last-child td {
+      border-bottom: none !important;
+    }
+
+    /* Scrollbar সম্পূর্ণ লুকানোর CSS */
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-white px-4 pt-10">
+
+  <div class="max-w-4xl mx-auto glass rounded-2xl p-6 border border-cyan-400">
+    <h1 class="text-3xl font-bold text-cyan-300 mb-6 text-center">🏆 Leaderboard</h1>
+
+    <div class="hide-scrollbar">
+      <table class="w-full text-left border-collapse">
+        <thead class="table-header text-cyan-300">
+          <tr>
+            <th class="py-3 px-4 border-b border-cyan-600">Rank</th>
+            <th class="py-3 px-4 border-b border-cyan-600">Username</th>
+            <th class="py-3 px-4 border-b border-cyan-600">Total Investment</th>
+            <th class="py-3 px-4 border-b border-cyan-600">Total Profit</th>
+            <th class="py-3 px-4 border-b border-cyan-600">Team Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="py-3 px-4 border-b border-cyan-700">1</td>
+            <td class="py-3 px-4 border-b border-cyan-700">user123</td>
+            <td class="py-3 px-4 border-b border-cyan-700">$12,000</td>
+            <td class="py-3 px-4 border-b border-cyan-700">$3,500</td>
+            <td class="py-3 px-4 border-b border-cyan-700">150</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 border-b border-cyan-700">2</td>
+            <td class="py-3 px-4 border-b border-cyan-700">investor_joe</td>
+            <td class="py-3 px-4 border-b border-cyan-700">$9,500</td>
+            <td class="py-3 px-4 border-b border-cyan-700">$2,800</td>
+            <td class="py-3 px-4 border-b border-cyan-700">98</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 border-b border-cyan-700">3</td>
+            <td class="py-3 px-4 border-b border-cyan-700">lux_ai_pro</td>
+            <td class="py-3 px-4 border-b border-cyan-700">$7,800</td>
+            <td class="py-3 px-4 border-b border-cyan-700">$1,950</td>
+            <td class="py-3 px-4 border-b border-cyan-700">75</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-center mt-6">
+      <a href="dashboard.html" class="text-cyan-400 hover:text-cyan-200 transition">
+        ← Back to Dashboard
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>

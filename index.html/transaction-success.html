@@ -1,0 +1,114 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thank You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #041f2e, #0a0f1e);
+      font-family: 'Segoe UI', sans-serif;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    .glass {
+      background: rgba(15, 28, 46, 0.3);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    .glow-hover:hover {
+      box-shadow: 0 0 15px 3px rgba(0, 255, 255, 0.7);
+    }
+
+    .confetti {
+      font-size: 30px;
+      position: absolute;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100px); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen text-white px-4 relative transition-all duration-500" id="pageBody">
+
+  <!-- Light/Dark Toggle -->
+  <div class="absolute top-4 right-4">
+    <label class="flex items-center cursor-pointer">
+      <input type="checkbox" id="themeToggle" class="hidden">
+      <div class="w-10 h-5 bg-gray-600 rounded-full p-1 flex items-center">
+        <div class="w-4 h-4 bg-yellow-300 rounded-full transition-transform duration-300" id="toggleCircle"></div>
+      </div>
+      <span class="ml-2 text-sm text-gray-300">Light</span>
+    </label>
+  </div>
+
+  <!-- Confetti Emojis -->
+  <div id="confettiContainer"></div>
+
+  <!-- Success Card -->
+  <div class="glass max-w-md w-full p-6 rounded-xl text-center border border-cyan-600 shadow-lg animate__animated animate__fadeInDown">
+    <h2 class="text-3xl font-bold mb-4 text-cyan-400">Transaction Submitted!</h2>
+    <p class="text-gray-300 mb-3">We have received your Transaction ID.</p>
+    <p class="text-sm text-gray-400 mb-4">Your deposit will be verified shortly by our admin team.</p>
+    <p class="text-sm text-cyan-300 mb-4">Redirecting to dashboard in <span id="countdown">10</span> seconds...</p>
+
+    <a href="dashboard.html" id="dashboardBtn" class="inline-block mt-4 text-white bg-cyan-500 px-6 py-2 rounded-xl font-semibold glow-hover transition">← Back to Dashboard</a>
+  </div>
+
+  <!-- Sound -->
+  <audio id="successSound" autoplay>
+    <source src="https://assets.mixkit.co/sfx/download/mixkit-achievement-bell-600.wav" type="audio/wav">
+  </audio>
+
+  <script>
+    // 🎉 Confetti Emojis
+    const confettiContainer = document.getElementById("confettiContainer");
+    const emojis = ["🎉", "✨", "💸", "🎊"];
+    for (let i = 0; i < 30; i++) {
+      const emoji = document.createElement("div");
+      emoji.className = "confetti";
+      emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = `${Math.random() * 100}%`;
+      emoji.style.top = `${Math.random() * 20}%`;
+      emoji.style.animationDelay = `${Math.random() * 3}s`;
+      confettiContainer.appendChild(emoji);
+    }
+
+    // ⏳ Countdown Timer
+    let seconds = 10;
+    const countdownEl = document.getElementById("countdown");
+    const dashboardBtn = document.getElementById("dashboardBtn");
+    const timer = setInterval(() => {
+      seconds--;
+      countdownEl.textContent = seconds;
+      if (seconds === 0) {
+        clearInterval(timer);
+        window.location.href = "dashboard.html";
+      }
+    }, 1000);
+
+    // 🌗 Light/Dark Mode Toggle
+    const toggle = document.getElementById("themeToggle");
+    const body = document.getElementById("pageBody");
+    const circle = document.getElementById("toggleCircle");
+    toggle.addEventListener("change", () => {
+      if (toggle.checked) {
+        body.classList.add("bg-white", "text-black");
+        body.classList.remove("bg-gradient-to-br", "from-[#020b14]", "to-[#0a0f1e]");
+        circle.style.transform = "translateX(20px)";
+      } else {
+        body.classList.remove("bg-white", "text-black");
+        circle.style.transform = "translateX(0px)";
+      }
+    });
+  </script>
+</body>
+</html>
+
